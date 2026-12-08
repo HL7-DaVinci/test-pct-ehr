@@ -1,6 +1,5 @@
 package com.lantanagroup.servers.uscoreserver;
 
-import com.lantanagroup.DataInitializer;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.boot.autoconfigure.elasticsearch.ElasticsearchRestClientAutoConfiguration;
@@ -15,6 +14,8 @@ import org.springframework.context.annotation.PropertySource;
 
 import com.lantanagroup.common.CapabilityStatementCustomizer;
 import com.lantanagroup.common.CommonConfig;
+import com.lantanagroup.datainitializer.DataInitializer;
+import com.lantanagroup.datainitializer.DataInitializerProperties;
 import com.lantanagroup.providers.DocrefOperation;
 
 import ca.uhn.fhir.batch2.jobs.config.Batch2JobsConfig;
@@ -37,6 +38,7 @@ import ca.uhn.fhir.rest.server.interceptor.ResponseHighlighterInterceptor;
   ElasticsearchRestClientAutoConfiguration.class
 })
 @Import({
+  DataInitializerProperties.class,
   JpaR4Config.class,
   StarterJpaConfig.class,
   FhirServerConfigCommon.class,
